@@ -1,0 +1,77 @@
+{
+  "name": "@jsonchecker/jsonchecker",
+  "version": "1.0.0",
+  "description": "Check JSON with clear errors: line, column, path, a code frame and a plain-English fix hint for every common mistake. Finds duplicate keys. CLI and API, zero dependencies.",
+  "keywords": [
+    "json",
+    "validate",
+    "validator",
+    "lint",
+    "linter",
+    "check",
+    "checker",
+    "syntax",
+    "error",
+    "parse",
+    "jsonc",
+    "duplicate-keys",
+    "cli",
+    "config"
+  ],
+  "license": "MIT",
+  "author": "CK Giri <ckgdev@gmail.com>",
+  "homepage": "https://github.com/ckgiri/jsonchecker",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/jsonchecker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ckgiri/jsonchecker/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "jsonchecker": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run --no-file-parallelism",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "release": "npm version patch && git push --follow-tags",
+    "release:minor": "npm version minor && git push --follow-tags",
+    "release:major": "npm version major && git push --follow-tags"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
